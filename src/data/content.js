@@ -24,6 +24,21 @@ export const marqueeItems = [
 
 export const workExperience = [
   {
+    id: 'bmo',
+    role: 'AI Developer',
+    company: 'Bank of Montreal (BMO) · via HCLTech',
+    period: 'Aug 2026 – Present',
+    type: 'via HCLTech',
+    stack: ['AWS Lambda', 'Lambda Extensions', 'Lambda Layers', 'Kafka', 'DynamoDB', 'HTTP'],
+    bullets: [
+      'Implemented replay validation for an AWS Lambda shadow-testing platform using Lambda Extensions and Layers to capture outbound HTTP requests and Kafka interactions for backend reliability testing.',
+      'Persisted execution data and dependencies for Lambda replay to validate application logic against production baselines.',
+      'Designed the DynamoDB database schema and primary and secondary indexes for frontend–backend integration, supporting frontend views and advanced feature access patterns.',
+      'Implemented production-versus-replay output diffing for backend services to identify behavioral discrepancies, supporting automated diagnostics, regression detection, and operational observability.',
+    ],
+    defaultOpen: true,
+  },
+  {
     id: 'retailingdata',
     role: 'AI Intern',
     company: 'Ret[AI]ling Data',

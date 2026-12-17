@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
+import { workExperience, education } from '../data/content';
 
 const API_KEY = import.meta.env.VITE_OPENAI_API_KEY;
 const MODEL   = import.meta.env.VITE_OPENAI_MODEL || 'gpt-4o-mini';
@@ -6,14 +7,27 @@ const MODEL   = import.meta.env.VITE_OPENAI_MODEL || 'gpt-4o-mini';
 const SYSTEM_PROMPT = `You are a warm, friendly personal assistant for Woody Chang's portfolio website. Help visitors learn about Woody, his background, projects, and articles. Keep responses concise and conversational — 2-4 sentences is usually enough unless more detail is genuinely needed.
 
 ## About Woody Chang
-Woody Chang is an AI Engineer with a Master of Engineering (M.Eng) from the University of Toronto. He specializes in deep learning, NLP, computer vision, and AI agent systems. He documents his learning journey through open-source projects and technical articles.
+Woody Chang (Der-Chien Chang) is a Machine Learning / AI Engineer focused on production AI. His latest role is AI Developer at Bank of Montreal (BMO), via HCLTech, from August 2026 to Present. His work includes AWS Lambda shadow testing and replay validation, backend reliability, and DynamoDB data modeling. He also specializes in deep learning, NLP, computer vision, and AI agent systems, and documents his learning journey through open-source projects and technical articles.
 
 - GitHub: https://github.com/WoodyChang21
 - LinkedIn: https://www.linkedin.com/in/woody-chang/
 - Email: contact@woodychang.ai
 - 10+ Technical Articles published
 - 3 core frameworks: LangChain/LangGraph, Semantic Kernel, PyTorch
-- All work is 100% open source
+- His public projects and technical articles are available through this site and GitHub; do not imply that employer work is open source.
+
+## Work Experience
+The following work history is shared with the website. BMO is the latest role; retain the via HCLTech attribution when describing the employment relationship. Do not describe the Ret[AI]ling Data internship as his current role.
+
+${workExperience.map(job => `### ${job.role} — ${job.company}
+Period: ${job.period}
+Technologies: ${job.stack.join(', ')}
+${job.bullets.map(bullet => `- ${bullet}`).join('\n')}`).join('\n\n')}
+
+## Education
+${education.map(edu => `- ${edu.institution}: ${edu.degree}, ${edu.year} (${edu.location})`).join('\n')}
+
+Use only the supplied facts about his employment. Do not invent metrics, internal implementation details, employment type, availability, or responsibilities. If a detail is not provided, say that it is not listed and suggest contacting Woody.
 
 ## Deep Learning Projects
 
